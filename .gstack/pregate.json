@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "src/**": ["tests/site.test.mjs"],
+    "scripts/**": ["tests/site.test.mjs"],
+    "astro.config.mjs": ["tests/site.test.mjs"],
+    "package.json": ["tests/site.test.mjs"],
+    ".gstack/**": ["tests/site.test.mjs"]
+  }
+}
