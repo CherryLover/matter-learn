@@ -121,6 +121,19 @@ const clusterDesc = homeText.featureClusterDesc
     </a>
   </div>
 
+  <div class="guides-section">
+    <h2 class="section-heading">{homeText.guidesTitle}</h2>
+    <p class="section-subheading">{homeText.guidesSubtitle}</p>
+    <div class="guides">
+      {homeText.guides.map((g) => (
+        <a href={lp(g.path)} class="feature-card">
+          <h3 class="feature-title">{g.title}</h3>
+          <p class="feature-desc">{g.desc}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+
   <div class="roadmap-section">
     <h2 class="section-heading">{homeText.roadmapTitle}</h2>
     <p class="section-subheading">{homeText.roadmapSubtitle}</p>
@@ -217,22 +230,6 @@ const clusterDesc = homeText.featureClusterDesc
       <a href={lp('/tools/json-parser/')} class="qr-row">
         <span class="qr-want">{homeText.qr5Want}</span>
         <span class="qr-go">{homeText.qr5Go}</span>
-      </a>
-      <a href={lp('/faq/')} class="qr-row">
-        <span class="qr-want">{homeText.qr13Want}</span>
-        <span class="qr-go">{homeText.qr13Go}</span>
-      </a>
-      <a href={lp('/compare/')} class="qr-row">
-        <span class="qr-want">{homeText.qr12Want}</span>
-        <span class="qr-go">{homeText.qr12Go}</span>
-      </a>
-      <a href={lp('/thread-vs-wifi/')} class="qr-row">
-        <span class="qr-want">{homeText.qr14Want}</span>
-        <span class="qr-go">{homeText.qr14Go}</span>
-      </a>
-      <a href={lp('/hub-bridge-border-router/')} class="qr-row">
-        <span class="qr-want">{homeText.qr15Want}</span>
-        <span class="qr-go">{homeText.qr15Go}</span>
       </a>
       <a href={lp('/tools/id-lookup/')} class="qr-row">
         <span class="qr-want">{homeText.qr10Want}</span>
@@ -521,6 +518,17 @@ const clusterDesc = homeText.featureClusterDesc
     color: var(--text-secondary);
     line-height: 1.7;
     text-align: left;
+  }
+
+  .guides-section {
+    max-width: 56rem;
+    margin: 4rem auto 0;
+  }
+
+  .guides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: 1rem;
   }
 
   .roadmap-section {

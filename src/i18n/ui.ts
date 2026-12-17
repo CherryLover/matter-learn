@@ -64,6 +64,10 @@ const ui = {
   'doc.next': { zh: '下一篇', en: 'Next' },
 
   // ── TableOfContents ────────────────────────────────────────────────
+  'rel.devices': { zh: '哪些设备支持这个 Cluster', en: 'Device types that implement this cluster' },
+  'rel.required': { zh: '必备', en: 'Required' },
+  'rel.optional': { zh: '可选', en: 'Optional' },
+  'rel.related': { zh: '相关 Cluster', en: 'Related clusters' },
   'toc.title': { zh: '目录', en: 'Contents' },
 
   // ── Back to top ────────────────────────────────────────────────────

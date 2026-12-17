@@ -1,8 +1,9 @@
 ---
 import DocLayout from '../../../layouts/DocLayout.astro';
 import MatterIdLookup from '../../../components/MatterIdLookup';
-import { SUPPORTED_LANGS, type Lang } from '../../../i18n/config';
-import { SPEC_DEVICE_TYPES, SPEC_SOURCE, deviceTypeZhName } from '../../../data/matter-spec';
+import { SUPPORTED_LANGS, localePath, type Lang } from '../../../i18n/config';
+import { SPEC_DEVICE_TYPES, SPEC_SOURCE, clusterDisplayName, deviceTypeZhName, siteCluster } from '../../../data/matter-spec';
+import { requiredClusters } from '../../../data/cluster-relations';
 
 export function getStaticPaths() {
   return SUPPORTED_LANGS.map(lang => ({ params: { lang } }));
@@ -58,11 +59,19 @@ const deviceTypesIntro = text.deviceTypesIntro.replace('{count}', String(SPEC_DE
       </thead>
       <tbody>
         {SPEC_DEVICE_TYPES.map((d) => (
-          <tr>
+          <tr id={`device-${d.id}`}>
             <td><code>{d.id}</code></td>
             {lang === 'zh' && <td>{deviceTypeZhName(d.id) ?? '—'}</td>}
             <td>{d.name}</td>
             <td>{d.class}</td>
+            <td>
+              {requiredClusters(d.id).length === 0 && '—'}
+              {requiredClusters(d.id).map((id, i) => {
+                const site = siteCluster(id);
+                const name = site?.enName ?? clusterDisplayName(id, lang);
+                return <>{i > 0 && ', '}{site ? <a href={localePath(lang, `/clusters/${site.slug}/`)}>{name}</a> : name}</>;
+              })}
+            </td>
           </tr>
         ))}
       </tbody>
@@ -75,6 +84,14 @@ const deviceTypesIntro = text.deviceTypesIntro.replace('{count}', String(SPEC_DE
 </DocLayout>
 
 <style>
+  tr[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  tr:target {
+    background: var(--bg-hover);
+  }
+
   .spec-source {
     font-size: 0.8125rem;
     color: var(--text-muted);

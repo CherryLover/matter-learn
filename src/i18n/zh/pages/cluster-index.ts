@@ -2,12 +2,17 @@
  * Cluster index page translations — Chinese
  */
 export default {
-  title: 'Cluster 手册',
+  title: 'Matter Cluster 列表：ID、属性与命令速查',
+  heading: 'Matter Cluster 列表',
   description:
-    'Matter Cluster 速查手册 — 按官方分类组织的 82 个 Cluster 完整参考，包含字段定义、枚举值和实际设备数据示例，开发调试必备。',
+    '一张表查全部标准 Matter Cluster ID，另有 {totalCount} 个 Cluster 的详细手册：属性、命令、枚举值和实际设备数据示例，开发调试必备。',
   intro: 'Cluster 是 Matter 协议的核心构建单元，每个 Cluster 定义了一组相关的 Attribute（状态字段）和 Command（操作命令）。本手册按 Matter 规范分类收录了 {totalCount} 个 Cluster，点击卡片查看详情。',
   lookupTitle: '按 ID 查 Cluster',
   lookupDesc: '手上有一个 Cluster ID（比如日志里的 <code>0x0101</code> 或 <code>257</code>）？输入就能查到它是哪个 Cluster，并跳到对应的手册页。Cluster ID 完整是 4 个字节，标准 Cluster 省略了前面的厂商前缀 <code>0x0000</code>，详见 <a href="../tools/id-lookup/#cluster-id-format">ID 结构说明</a>。',
+  allIdsTitle: '全部 Matter Cluster ID 对照表',
+  allIdsIntro: '官方 Matter SDK 数据里的全部 {count} 个标准 Cluster，按 ID 排序。带链接的在本站有详细手册页。',
+  allIdsHeaders: ['Cluster ID', '十进制', '名称', '属性数', '命令数'],
+  maturity: { provisional: '暂定', deprecated: '已废弃' } as Record<string, string>,
   howToReadTitle: '如何阅读 Cluster 详情页',
   howToReadIntro: '每个 Cluster 详情页按照以下结构组织：',
   howToReadItems: [

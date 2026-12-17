@@ -1,5 +1,6 @@
 ---
 import DocLayout from '../../../layouts/DocLayout.astro';
+import ClusterRelations from '../../../components/ClusterRelations.astro';
 import { SUPPORTED_LANGS, localePath, type Lang } from '../../../i18n/config';
 import { getCluster, getAllClusterSlugs } from '../../../i18n/cluster-loader';
 
@@ -39,6 +40,7 @@ const nextLink = cluster.next
   lang={lang}
 >
   <Fragment set:html={cluster.content} />
+  <ClusterRelations lang={lang} slug={slug} />
 </DocLayout>
 
 {cluster.styles && <Fragment set:html={`<style is:global>${cluster.styles}</style>`} />}

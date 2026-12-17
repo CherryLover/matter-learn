@@ -2,9 +2,9 @@
  * Tools page translations — Chinese
  */
 export default {
-  title: 'JSON 解析器',
+  title: 'Matter JSON 解析器：在线解读设备数据',
   description: '在线 Matter 设备 JSON 数据解析器 — 粘贴设备上报的原始 JSON，自动识别 Cluster ID 和属性 ID，翻译为可读名称并给出中文释义。',
-  heading: 'JSON 解析器',
+  heading: 'Matter JSON 解析器',
   intro: '解析 Matter 设备的标准数据格式，自动识别数据类型，将 Cluster ID、属性 ID 翻译为可读名称，并对关键状态值给出中文释义。',
   parserHeading: '解析工具',
   formatsHeading: '支持的数据格式',

@@ -2,9 +2,9 @@
  * Tools page translations — English
  */
 export default {
-  title: 'JSON Parser',
-  description: 'Online Matter device JSON data parser — paste raw JSON reported by devices, automatically identify Cluster IDs and Attribute IDs, translate to readable names with explanations.',
-  heading: 'JSON Parser',
+  title: 'Matter JSON Parser: Decode Device Data',
+  description: 'Paste raw Matter device JSON, such as Home Assistant diagnostics, and see every cluster ID, attribute ID and value translated into readable names.',
+  heading: 'Matter JSON Parser',
   intro: 'Parse Matter device standard data formats, automatically identify data types, translate Cluster IDs and Attribute IDs to readable names, and provide explanations for key status values.',
   parserHeading: 'Parser Tool',
   formatsHeading: 'Supported Data Formats',

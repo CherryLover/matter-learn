@@ -2,9 +2,9 @@
  * Matter ID lookup page — English
  */
 export default {
-  title: 'Matter ID Lookup',
+  title: 'Matter ID Lookup: Cluster IDs & Device Type IDs',
   description:
-    'Look up any Matter ID online — enter a Cluster ID, Device Type ID or global Attribute ID (hex or decimal) to see what it means, with the 32-bit vendor prefix and number broken down. Includes a full table of standard device type IDs.',
+    'Look up any Matter cluster ID, device type ID or global attribute ID, in hex or decimal. Includes every standard device type and the clusters it requires.',
   heading: 'Matter ID Lookup',
   intro:
     'Logs, packet captures and device reports are full of numbers like <code>0x0101</code>, <code>257</code> and <code>0x0016</code>. Paste one into the box below to find out whether it is a cluster, a device type or a global attribute. Hex, decimal and names all work.',
@@ -57,7 +57,7 @@ export default {
     { label: 'Utility', desc: 'a helper type layered on top of others (e.g. Power Source, Bridged Node)' },
     { label: 'Simple', desc: 'an actual device function (e.g. Door Lock, lights, sensors)' },
   ],
-  deviceTypesHeaders: ['ID', 'Name', 'Class'],
+  deviceTypesHeaders: ['ID', 'Name', 'Class', 'Required server clusters'],
 
   nextHeading: 'After you find an ID',
   nextBody: `<ul>

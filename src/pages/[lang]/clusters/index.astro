@@ -1,8 +1,8 @@
 ---
 import DocLayout from '../../../layouts/DocLayout.astro';
 import { SUPPORTED_LANGS, localePath, type Lang } from '../../../i18n/config';
-import { t } from '../../../i18n/ui';
 import MatterIdLookup from '../../../components/MatterIdLookup';
+import { SPEC_CLUSTERS, SPEC_SOURCE, clusterDisplayName, siteCluster } from '../../../data/matter-spec';
 
 export function getStaticPaths() {
   return SUPPORTED_LANGS.map(lang => ({ params: { lang } }));
@@ -17,6 +17,8 @@ const text = lang === 'en'
 
 const totalCount = text.categories.reduce((sum: number, cat: any) => sum + cat.clusters.length, 0);
 const introText = text.intro.replace('{totalCount}', String(totalCount));
+const description = text.description.replace('{totalCount}', String(totalCount));
+const allIdsIntro = text.allIdsIntro.replace('{count}', String(SPEC_CLUSTERS.length));
 
 const prevText = lang === 'en'
   ? (await import('../../../i18n/en/pages/concepts')).default
@@ -25,12 +27,12 @@ const prevText = lang === 'en'
 
 <DocLayout
   title={text.title}
-  description={text.description}
+  description={description}
   type="article"
   prev={{ title: prevText.title, href: lp('/concepts/') }}
   lang={lang}
 >
-  <h1>{text.title}</h1>
+  <h1>{text.heading}</h1>
   <p>
     <Fragment set:html={introText} />
   </p>
@@ -42,6 +44,10 @@ const prevText = lang === 'en'
   </section>
 
   <nav class="category-nav">
+    <a href="#all-ids" class="category-chip">
+      {text.allIdsTitle}
+      <span class="chip-count">{SPEC_CLUSTERS.length}</span>
+    </a>
     {text.categories.map((cat: any) => (
       <a href={`#${cat.key}`} class="category-chip">
         {cat.name}
@@ -70,6 +76,33 @@ const prevText = lang === 'en'
       </div>
     </section>
   ))}
+
+  <h2 id="all-ids">{text.allIdsTitle}</h2>
+  <p>{allIdsIntro}</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>{text.allIdsHeaders.map((h) => <th>{h}</th>)}</tr>
+      </thead>
+      <tbody>
+        {SPEC_CLUSTERS.map((c) => {
+          const site = siteCluster(c.id);
+          const name = clusterDisplayName(c.id, lang);
+          const note = text.maturity[c.maturity];
+          return (
+            <tr>
+              <td><code>{c.id}</code></td>
+              <td>{parseInt(c.id, 16)}</td>
+              <td>{site ? <a href={lp(`/clusters/${site.slug}/`)}>{name}</a> : name}{note && ` · ${note}`}</td>
+              <td>{Object.keys(c.attributes).length}</td>
+              <td>{Object.keys(c.commands).length}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="category-desc">{lang === 'zh' ? '数据来源：' : 'Data source: '}{SPEC_SOURCE}</p>
 
   <h2 id="how-to-read">{text.howToReadTitle}</h2>
   <p>{text.howToReadIntro}</p>

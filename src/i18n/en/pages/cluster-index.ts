@@ -2,12 +2,17 @@
  * Cluster index page translations — English
  */
 export default {
-  title: 'Cluster Manual',
+  title: 'Matter Cluster List: IDs, Attributes & Commands',
+  heading: 'Matter Cluster List',
   description:
-    'Matter Cluster quick-reference manual — a complete reference of 82 Clusters organized by official categories, with field definitions, enum values, and real device data examples for development and debugging.',
+    'Every standard Matter cluster ID in one table, plus detailed pages for {totalCount} clusters: attributes, commands, enum values and real device data examples.',
   intro: 'Clusters are the core building blocks of the Matter protocol. Each Cluster defines a set of related Attributes (state fields) and Commands (operations). This manual covers {totalCount} Clusters organized by Matter specification categories. Click a card to view details.',
   lookupTitle: 'Look up a Cluster by ID',
   lookupDesc: 'Have a Cluster ID (e.g. <code>0x0101</code> or <code>257</code> from a log)? Type it in to see which cluster it is and jump to its manual page. A Cluster ID is 4 bytes in full; standard clusters omit the vendor prefix <code>0x0000</code>. See <a href="../tools/id-lookup/#cluster-id-format">ID structure</a>.',
+  allIdsTitle: 'All Matter Cluster IDs',
+  allIdsIntro: 'All {count} standard clusters in the official Matter SDK data, sorted by ID. Names with a link have a detailed page on this site.',
+  allIdsHeaders: ['Cluster ID', 'Decimal', 'Name', 'Attributes', 'Commands'],
+  maturity: { provisional: 'Provisional', deprecated: 'Deprecated' } as Record<string, string>,
   howToReadTitle: 'How to Read Cluster Detail Pages',
   howToReadIntro: 'Each Cluster detail page is organized as follows:',
   howToReadItems: [

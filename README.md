@@ -81,7 +81,9 @@ matter-learn/
 ├── public/                     # Static assets: favicon, social image, diagrams
 │   └── images/diagrams/        # Concept diagrams (each in -zh and -en versions)
 ├── scripts/
-│   └── gen-matter-spec.py      # Generates the Matter ID table from official ZAP XML
+│   ├── gen-matter-spec.py      # Generates the Matter ID table from official ZAP XML
+│   ├── lastmod.mjs             # Computes real last-modified dates for the sitemap
+│   └── seo-audit.py            # SEO checks on the build output
 ├── src/
 │   ├── components/             # Header, Footer, TOC, interactive tools
 │   ├── data/                   # Matter definitions, ID table, sample device data
@@ -155,4 +157,4 @@ This project uses two licenses:
 - **Code** — [MIT](LICENSE). Everything that isn't listed below.
 - **Written content and diagrams** — [CC BY-NC-SA 4.0](LICENSE-CONTENT). This covers `src/i18n/zh/`, `src/i18n/en/`, and `public/images/`. You may share and adapt it with attribution, for non-commercial purposes, under the same license.
 
-`src/data/matter-spec.json` is generated from [connectedhomeip](https://github.com/project-chip/connectedhomeip) (Apache License 2.0).
+`src/data/matter-spec.json` and `src/data/device-type-clusters.json` are generated from [connectedhomeip](https://github.com/project-chip/connectedhomeip) (Apache License 2.0).

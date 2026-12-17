@@ -1,0 +1,75 @@
+---
+/**
+ * Cluster 详情页底部：哪些设备类型支持它（服务端）、相关 Cluster。
+ * 全部由官方数据算出，不需要在每个 Cluster 的内容里手写。
+ */
+import { localePath, type Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+import { clusterIdOfSlug, deviceTypesUsing, relatedClusters } from '../data/cluster-relations';
+import { clusterDisplayName, deviceTypeDisplayName, siteCluster } from '../data/matter-spec';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const id = clusterIdOfSlug(slug);
+const usage = deviceTypesUsing(id);
+const groups = [
+  { label: t(lang, 'rel.required'), types: usage.required },
+  { label: t(lang, 'rel.optional'), types: usage.optional },
+].filter((g) => g.types.length > 0);
+const related = relatedClusters(id);
+---
+
+{groups.length > 0 && (
+  <>
+    <h2 id="device-types">{t(lang, 'rel.devices')}</h2>
+    {groups.map((g) => (
+      <p class="rel-group">
+        <strong>{g.label}</strong>
+        {g.types.map((d) => (
+          <a href={`${localePath(lang, '/tools/id-lookup/')}#device-${d}`} class="rel-chip">
+            {deviceTypeDisplayName(d, lang)} <code>{d}</code>
+          </a>
+        ))}
+      </p>
+    ))}
+  </>
+)}
+
+{related.length > 0 && (
+  <>
+    <h2 id="related-clusters">{t(lang, 'rel.related')}</h2>
+    <ul>
+      {related.map((r) => (
+        <li>
+          <a href={localePath(lang, `/clusters/${siteCluster(r)!.slug}/`)}>{clusterDisplayName(r, lang)} Cluster</a> <code>{r}</code>
+        </li>
+      ))}
+    </ul>
+  </>
+)}
+
+<style>
+  .rel-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .rel-chip {
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    background: var(--bg-secondary);
+    text-decoration: none;
+  }
+
+  .rel-chip:hover {
+    border-color: var(--border-active);
+  }
+</style>

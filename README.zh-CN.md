@@ -81,7 +81,9 @@ matter-learn/
 ├── public/                     # 静态资源：favicon、分享图、概念示意图
 │   └── images/diagrams/        # 概念图（每张都有 -zh / -en 两个版本）
 ├── scripts/
-│   └── gen-matter-spec.py      # 从官方 ZAP XML 生成 Matter ID 数据表
+│   ├── gen-matter-spec.py      # 从官方 ZAP XML 生成 Matter ID 数据表
+│   ├── lastmod.mjs             # 按内容文件的提交时间给 sitemap 写 lastmod
+│   └── seo-audit.py            # 构建后的全站 SEO 体检
 ├── src/
 │   ├── components/             # Header、Footer、目录、交互工具组件
 │   ├── data/                   # Matter 定义、ID 数据表、示例设备数据
@@ -155,4 +157,4 @@ ID 查询工具使用的数据来自 [connectedhomeip](https://github.com/projec
 - **代码**：[MIT](LICENSE)，适用于下面列出范围以外的所有文件。
 - **文字内容与示意图**：[CC BY-NC-SA 4.0](LICENSE-CONTENT)，适用于 `src/i18n/zh/`、`src/i18n/en/` 和 `public/images/`。可以转载和改编，但需署名、不得用于商业用途，且改编作品须以相同许可证发布。
 
-`src/data/matter-spec.json` 由 [connectedhomeip](https://github.com/project-chip/connectedhomeip) 生成，遵循 Apache License 2.0。
+`src/data/matter-spec.json` 和 `src/data/device-type-clusters.json` 由 [connectedhomeip](https://github.com/project-chip/connectedhomeip) 生成，遵循 Apache License 2.0。

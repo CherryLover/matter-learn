@@ -2,9 +2,9 @@
  * Matter ID 查询页 — 中文
  */
 export default {
-  title: 'Matter ID 查询',
+  title: 'Matter ID 查询：Cluster ID 与设备类型 ID 对照表',
   description:
-    'Matter ID 在线查询 — 输入 Cluster ID、设备类型 ID 或全局属性 ID（十六进制或十进制均可），立即查到它对应什么，并拆解 32 位 ID 的厂商前缀与编号。附全部标准设备类型 ID 速查表。',
+    'Matter ID 在线查询 — 输入 Cluster ID、设备类型 ID 或全局属性 ID（十六进制或十进制均可），立即查到它对应什么，并拆解 32 位 ID 的厂商前缀与编号。附全部标准设备类型 ID 及其必备 Cluster。',
   heading: 'Matter ID 查询',
   intro:
     '日志、抓包、设备上报数据里全是 <code>0x0101</code>、<code>257</code>、<code>0x0016</code> 这样的数字。把它粘进下面的输入框，就能知道它是哪个 Cluster、哪种设备类型，还是某个全局属性。十六进制、十进制、名称都能查。',
@@ -57,7 +57,7 @@ export default {
     { label: 'Utility', desc: '辅助类型，叠加在其他类型上（如电源、被桥接节点）' },
     { label: 'Simple', desc: '具体的设备功能（如门锁、灯、传感器）' },
   ],
-  deviceTypesHeaders: ['ID', '中文名', '官方名称', '类别'],
+  deviceTypesHeaders: ['ID', '中文名', '官方名称', '类别', '必备 Cluster（服务端）'],
 
   nextHeading: '查到 ID 之后',
   nextBody: `<ul>
